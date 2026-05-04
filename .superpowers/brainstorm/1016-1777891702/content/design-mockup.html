@@ -1,0 +1,206 @@
+<h2>Projekt aplikacji — podgląd ekranów</h2>
+<p class="subtitle">Trzy główne widoki aplikacji. Kliknij ekran aby go zaznaczyć.</p>
+
+<div class="cards" style="grid-template-columns: repeat(3, 1fr);">
+
+  <!-- SCREEN 1: TERAZ -->
+  <div class="card" data-choice="teraz" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:0;border-radius:8px;overflow:hidden;font-family:system-ui,sans-serif;">
+      <!-- Status bar -->
+      <div style="background:#111;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#fff;font-size:9px;font-weight:bold;">28. JUWENALIA RZeszów</span>
+        <span style="color:#ff4466;font-size:9px;font-weight:bold;">● LIVE</span>
+      </div>
+      <!-- Day toggle -->
+      <div style="display:flex;margin:8px;gap:4px;">
+        <div style="flex:1;background:#ff4466;border-radius:20px;padding:4px;text-align:center;font-size:10px;color:#fff;font-weight:bold;">8 maja</div>
+        <div style="flex:1;background:#1e1e1e;border-radius:20px;padding:4px;text-align:center;font-size:10px;color:#666;">9 maja</div>
+      </div>
+      <!-- Now playing cards -->
+      <div style="padding:0 8px;display:flex;flex-direction:column;gap:5px;">
+        <!-- PRz - playing now -->
+        <div style="background:#1a0010;border:1px solid #ff4466;border-radius:6px;padding:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:#ff4466;font-size:9px;font-weight:bold;">SCENA PRZ</span>
+            <span style="background:#ff4466;color:#fff;font-size:8px;border-radius:3px;padding:1px 4px;">TERAZ</span>
+          </div>
+          <div style="color:#fff;font-size:13px;font-weight:bold;margin-top:3px;">Lady Pank</div>
+          <div style="color:#aaa;font-size:9px;">22:15 – 23:40</div>
+          <div style="background:#2a2a2a;border-radius:3px;height:3px;margin-top:5px;">
+            <div style="background:#ff4466;height:3px;border-radius:3px;width:45%;"></div>
+          </div>
+        </div>
+        <!-- Brend - playing now -->
+        <div style="background:#0d1a10;border:1px solid #44cc77;border-radius:6px;padding:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:#44cc77;font-size:9px;font-weight:bold;">SCENA BREND</span>
+            <span style="background:#44cc77;color:#000;font-size:8px;border-radius:3px;padding:1px 4px;">TERAZ</span>
+          </div>
+          <div style="color:#fff;font-size:13px;font-weight:bold;margin-top:3px;">Kizo</div>
+          <div style="color:#aaa;font-size:9px;">22:00 – 23:15</div>
+          <div style="background:#2a2a2a;border-radius:3px;height:3px;margin-top:5px;">
+            <div style="background:#44cc77;height:3px;border-radius:3px;width:60%;"></div>
+          </div>
+        </div>
+        <!-- Bunkier - playing now -->
+        <div style="background:#0d0d1a;border:1px solid #4488ff;border-radius:6px;padding:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:#4488ff;font-size:9px;font-weight:bold;">SCENA BUNKIER</span>
+            <span style="background:#4488ff;color:#fff;font-size:8px;border-radius:3px;padding:1px 4px;">TERAZ</span>
+          </div>
+          <div style="color:#fff;font-size:13px;font-weight:bold;margin-top:3px;">Chwytak & DJ Wiktor</div>
+          <div style="color:#aaa;font-size:9px;">23:15 – 00:15</div>
+          <div style="background:#2a2a2a;border-radius:3px;height:3px;margin-top:5px;">
+            <div style="background:#4488ff;height:3px;border-radius:3px;width:20%;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="display:flex;background:#111;margin-top:8px;border-top:1px solid #222;">
+        <div style="flex:1;padding:7px 0;text-align:center;border-top:2px solid #ff4466;">
+          <div style="font-size:14px;">⚡</div>
+          <div style="font-size:8px;color:#ff4466;margin-top:1px;">Teraz</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">📅</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Plan</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">🗺</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Mapa</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Ekran "Teraz"</h3>
+      <p>Co aktualnie gra na każdej scenie + pasek postępu. Przełącznik dnia na górze.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: PLAN -->
+  <div class="card" data-choice="plan" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:0;border-radius:8px;overflow:hidden;font-family:system-ui,sans-serif;">
+      <div style="background:#111;padding:6px 10px;">
+        <span style="color:#fff;font-size:9px;font-weight:bold;">PLAN WYSTĘPÓW</span>
+      </div>
+      <!-- Day toggle -->
+      <div style="display:flex;margin:6px 8px;gap:4px;">
+        <div style="flex:1;background:#ff4466;border-radius:20px;padding:4px;text-align:center;font-size:10px;color:#fff;font-weight:bold;">8 maja</div>
+        <div style="flex:1;background:#1e1e1e;border-radius:20px;padding:4px;text-align:center;font-size:10px;color:#666;">9 maja</div>
+      </div>
+      <!-- Stage tabs -->
+      <div style="display:flex;border-bottom:1px solid #222;padding:0 8px;">
+        <div style="padding:5px 8px;font-size:9px;color:#ff4466;border-bottom:2px solid #ff4466;">PRz</div>
+        <div style="padding:5px 8px;font-size:9px;color:#555;">Brend</div>
+        <div style="padding:5px 8px;font-size:9px;color:#555;">Bunkier</div>
+      </div>
+      <!-- Timeline -->
+      <div style="padding:6px 8px;display:flex;flex-direction:column;gap:3px;">
+        <div style="display:flex;align-items:center;gap:6px;opacity:0.4;">
+          <span style="color:#aaa;font-size:9px;width:30px;">18:00</span>
+          <span style="color:#ccc;font-size:10px;">Enej</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;opacity:0.4;">
+          <span style="color:#aaa;font-size:9px;width:30px;">19:30</span>
+          <span style="color:#ccc;font-size:10px;">Bass Astral</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;opacity:0.4;">
+          <span style="color:#aaa;font-size:9px;width:30px;">20:40</span>
+          <span style="color:#ccc;font-size:10px;">Strachy na Lachy</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:#1a0010;border-radius:4px;padding:4px;border-left:2px solid #ff4466;">
+          <span style="color:#ff4466;font-size:9px;width:30px;">22:15</span>
+          <span style="color:#fff;font-size:10px;font-weight:bold;">▶ Lady Pank</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#aaa;font-size:9px;width:30px;">23:50</span>
+          <span style="color:#ccc;font-size:10px;">Kacperczyk</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#aaa;font-size:9px;width:30px;">01:05</span>
+          <span style="color:#ccc;font-size:10px;">Bracia Figo Fagot</span>
+        </div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="display:flex;background:#111;margin-top:4px;border-top:1px solid #222;">
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">⚡</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Teraz</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;border-top:2px solid #ff4466;">
+          <div style="font-size:14px;">📅</div>
+          <div style="font-size:8px;color:#ff4466;margin-top:1px;">Plan</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">🗺</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Mapa</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Ekran "Plan"</h3>
+      <p>Harmonogram per scena, zakładki PRz/Brend/Bunkier. Aktualny artysta podświetlony, minione wyszarzone.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: MAPA -->
+  <div class="card" data-choice="mapa" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0d;padding:0;border-radius:8px;overflow:hidden;font-family:system-ui,sans-serif;">
+      <div style="background:#111;padding:6px 10px;">
+        <span style="color:#fff;font-size:9px;font-weight:bold;">MAPA TERENU</span>
+      </div>
+      <div style="background:#1a1a2e;margin:8px;border-radius:6px;height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+        <div style="color:#aaa;font-size:9px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">🗺</div>
+          Mapa terenu<br>Miasteczko Akademickie PRz
+        </div>
+        <!-- Legend dots -->
+        <div style="position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:3px;">
+          <div style="display:flex;align-items:center;gap:3px;background:#0009;padding:2px 4px;border-radius:3px;">
+            <div style="width:6px;height:6px;background:#ff4466;border-radius:50%;"></div>
+            <span style="color:#fff;font-size:7px;">S1 PRz</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:3px;background:#0009;padding:2px 4px;border-radius:3px;">
+            <div style="width:6px;height:6px;background:#44cc77;border-radius:50%;"></div>
+            <span style="color:#fff;font-size:7px;">S2 Brend</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:3px;background:#0009;padding:2px 4px;border-radius:3px;">
+            <div style="width:6px;height:6px;background:#4488ff;border-radius:50%;"></div>
+            <span style="color:#fff;font-size:7px;">S3 Bunkier</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 8px;margin-top:4px;">
+        <div style="color:#aaa;font-size:8px;text-align:center;">Pinch-to-zoom · Przesuń palcem</div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="display:flex;background:#111;margin-top:8px;border-top:1px solid #222;">
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">⚡</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Teraz</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;">
+          <div style="font-size:14px;">📅</div>
+          <div style="font-size:8px;color:#555;margin-top:1px;">Plan</div>
+        </div>
+        <div style="flex:1;padding:7px 0;text-align:center;border-top:2px solid #ff4466;">
+          <div style="font-size:14px;">🗺</div>
+          <div style="font-size:8px;color:#ff4466;margin-top:1px;">Mapa</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Ekran "Mapa"</h3>
+      <p>PNG mapy terenu z możliwością przybliżania. Legenda scen podświetlona tymi samymi kolorami co reszta aplikacji.</p>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:16px;padding:12px;background:#1a1a1a;border-radius:8px;font-size:12px;color:#aaa;">
+  <strong style="color:#fff;">Kolory scen:</strong>
+  <span style="color:#ff4466;">■ PRz</span> &nbsp;
+  <span style="color:#44cc77;">■ Brend</span> &nbsp;
+  <span style="color:#4488ff;">■ Bunkier</span>
+  &nbsp;— spójne przez całą aplikację
+</div>
