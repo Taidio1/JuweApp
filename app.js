@@ -152,12 +152,62 @@ function setupDayToggles() {
   });
 }
 
+// ─── PLAN ────────────────────────────────────────────────────────────────────
+
+function renderPlan() {
+  const day = state.planDay;
+  const stage = state.planStage;
+  const slots = SCHEDULE[day][stage];
+  const now = nowMins();
+  const container = document.getElementById('schedule-list');
+  const color = STAGE_META[stage].color;
+
+  // Wyznacz aktualny slot
+  const endMins = timeToMins(`0${FESTIVAL_END_HOUR}:00`.slice(-5));
+  let currentIndex = -1;
+  for (let i = 0; i < slots.length; i++) {
+    const start = timeToMins(slots[i].time);
+    const end = i + 1 < slots.length ? timeToMins(slots[i + 1].time) : endMins;
+    if (now >= start && now < end) { currentIndex = i; break; }
+  }
+
+  container.innerHTML = slots.map((slot, i) => {
+    const slotStart = timeToMins(slot.time);
+    const isPast    = slotStart < now && i !== currentIndex;
+    const isCurrent = i === currentIndex;
+
+    let cls = 'schedule-item';
+    if (isPast)    cls += ' past';
+    if (isCurrent) cls += ' current';
+
+    return `
+      <div class="${cls}" data-stage="${stage}">
+        <span class="schedule-time" style="${isCurrent ? `color:${color}` : ''}">${slot.time}</span>
+        <span class="schedule-artist">${slot.artist}</span>
+        ${isCurrent ? `<span class="schedule-now-icon" style="color:${color}">▶</span>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function setupStageTabs() {
+  document.querySelectorAll('.stage-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.planStage = btn.dataset.stage;
+      document.querySelectorAll('.stage-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPlan();
+    });
+  });
+}
+
 // ─── INIT ────────────────────────────────────────────────────────────────────
-// Uzupełniane stopniowo w Tasks 5 i 6 — wywołanie init() dodawane na końcu Task 6
 
 function init() {
   renderTeraz();
+  renderPlan();
   setupDayToggles();
-  // renderPlan() i setupStageTabs() dodane w Task 6
-  setInterval(() => { renderTeraz(); }, 60_000);
+  setupStageTabs();
+  setInterval(() => { renderTeraz(); renderPlan(); }, 60_000);
 }
+
+init();
