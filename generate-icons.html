@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Generator ikon – Juwenalia 2026</title>
+  <style>
+    body { background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 40px; }
+    h1 { margin: 0; font-size: 1.2rem; color: #aaa; }
+    canvas { border-radius: 24px; }
+    .btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    button {
+      background: linear-gradient(135deg, #ff6b35, #c026d3);
+      color: #fff; border: none; padding: 12px 24px;
+      border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600;
+    }
+    button:hover { opacity: 0.85; }
+    .preview { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #aaa; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+
+<h1>Podgląd ikon – Juwenalia Rzeszów 2026</h1>
+
+<div class="preview">
+  <div class="sz"><canvas id="c512" width="512" height="512"></canvas>512×512</div>
+  <div class="sz"><canvas id="c192" width="192" height="192"></canvas>192×192</div>
+  <div class="sz"><canvas id="c180" width="180" height="180"></canvas>180×180 (iOS)</div>
+  <div class="sz"><canvas id="c32"  width="32"  height="32" ></canvas>32×32</div>
+</div>
+
+<div class="btns">
+  <button onclick="dl('c512','icon-512.png')">Pobierz icon-512.png</button>
+  <button onclick="dl('c192','icon-192.png')">Pobierz icon-192.png</button>
+  <button onclick="dl('c180','apple-touch-icon.png')">Pobierz apple-touch-icon.png</button>
+  <button onclick="dl('c32','favicon-32.png')">Pobierz favicon-32.png</button>
+</div>
+
+<script>
+function drawIcon(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+  const r = s * 0.14;  // corner radius for reference
+
+  // Background circle
+  ctx.clearRect(0, 0, s, s);
+
+  // Dark circle BG
+  const bg = ctx.createRadialGradient(s*0.5, s*0.35, 0, s*0.5, s*0.5, s*0.6);
+  bg.addColorStop(0, '#1a1025');
+  bg.addColorStop(1, '#090909');
+  ctx.beginPath();
+  ctx.arc(s/2, s/2, s/2, 0, Math.PI*2);
+  ctx.fillStyle = bg;
+  ctx.fill();
+
+  // Glow ring
+  const ring = ctx.createLinearGradient(0, 0, s, s);
+  ring.addColorStop(0,   '#ff6b35');
+  ring.addColorStop(0.5, '#c026d3');
+  ring.addColorStop(1,   '#6366f1');
+  ctx.beginPath();
+  ctx.arc(s/2, s/2, s/2 - s*0.025, 0, Math.PI*2);
+  ctx.strokeStyle = ring;
+  ctx.lineWidth = s * 0.05;
+  ctx.stroke();
+
+  // Letter "J"
+  const fontSize = s * 0.52;
+  ctx.font = `700 ${fontSize}px 'Arial Black', Arial, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const grad = ctx.createLinearGradient(s*0.2, s*0.2, s*0.8, s*0.85);
+  grad.addColorStop(0,   '#ff9f5a');
+  grad.addColorStop(0.5, '#e040fb');
+  grad.addColorStop(1,   '#818cf8');
+  ctx.fillStyle = grad;
+  ctx.fillText('J', s * 0.5, s * 0.5);
+
+  // Small "26" badge
+  if (s >= 64) {
+    const bx = s * 0.64, by = s * 0.68, br = s * 0.155;
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI*2);
+    ctx.fillStyle = '#ff6b35';
+    ctx.fill();
+
+    const fs2 = s * 0.16;
+    ctx.font = `800 ${fs2}px Arial, sans-serif`;
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('26', bx, by + s*0.005);
+  }
+}
+
+['c512','c192','c180','c32'].forEach(id => {
+  drawIcon(document.getElementById(id));
+});
+
+function dl(canvasId, filename) {
+  const c = document.getElementById(canvasId);
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // sw.js — Service Worker dla Juwenalia Rzeszów 2026
-const CACHE = 'juwe-2026-v1';
+const CACHE = 'juwe-2026-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,10 @@ const ASSETS = [
   './data.js',
   './manifest.json',
   './Mapa-Juwenalia.png',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/favicon-32.png',
 ];
 
 self.addEventListener('install', e => {

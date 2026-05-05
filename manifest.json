@@ -2,10 +2,24 @@
   "name": "Juwenalia Rzeszów 2026",
   "short_name": "Juwe 2026",
   "description": "Harmonogram i mapa 28. Juwenaliów Rzeszowskich",
-  "start_url": ".",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090909",
   "theme_color": "#090909",
   "lang": "pl",
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
