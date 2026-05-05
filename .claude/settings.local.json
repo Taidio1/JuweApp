@@ -4,7 +4,12 @@
       "Bash(bash:*)",
       "Bash(git init:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Read(//c/Users/kkacp/.claude/plugins/marketplaces/ui-ux-pro-max-skill/**)",
+      "Bash(python3 skills/ui-ux-pro-max/scripts/search.py \"music festival event entertainment dark vibrant mobile\" --design-system -p \"Juwenalia Rzeszów 2025\" -f markdown)",
+      "Bash(python3 src/ui-ux-pro-max/scripts/search.py \"music festival event entertainment dark vibrant mobile\" --design-system -p \"Juwenalia Rzeszów 2025\" -f markdown)",
+      "Bash(python3 src/ui-ux-pro-max/scripts/search.py \"festival animation expand accordion card\" --domain ux -n 8)",
+      "Bash(python3 src/ui-ux-pro-max/scripts/search.py \"dark neon glow vibrant energy\" --domain style -n 5)"
     ]
   }
 }
